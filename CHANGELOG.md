@@ -5,6 +5,27 @@ All notable changes to `loomal-sdk` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-06-06
+
+### Deprecated
+- **`loomal-sdk` is now a compatibility shim. Migrate to `mailgent-sdk`**
+  (https://docs.mailgent.dev/migrate). This release is intentionally
+  non-breaking — existing integrations keep working.
+
+### Changed
+- Default API base URL is now `https://api.mailgent.dev` (was
+  `https://api.loomal.ai`). Override with `base_url=` as before.
+- Clients accept `MAILGENT_API_KEY` (primary) with `LOOMAL_API_KEY` fallback,
+  and `MAILGENT_API_URL` with `LOOMAL_API_URL` fallback. The platform client
+  accepts `MAILGENT_PLATFORM_KEY` with `LOOMAL_PLATFORM_KEY` fallback.
+- The paywall middleware defaults to `https://api.mailgent.dev` and accepts
+  `MAILGENT_API_KEY` / `MAILGENT_BASE_URL` (with the existing `LOOMAL_*`
+  variables as fallbacks).
+
+### Added
+- A one-time `DeprecationWarning` on client construction nudging users to
+  `mailgent-sdk`.
+
 ## [0.5.0] — 2026-05-13
 
 ### Added
@@ -42,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lower-level `build_challenge_async`, `verify_and_settle_async`,
   `PaywallConfig`, `PaywallRouteOptions` for non-FastAPI frameworks.
 
+[0.7.0]: https://github.com/loomal-ai/loomal-python/compare/v0.6.2...v0.7.0
 [0.5.0]: https://github.com/loomal-ai/loomal-python/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/loomal-ai/loomal-python/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/loomal-ai/loomal-python/releases/tag/v0.4.0

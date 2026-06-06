@@ -1,5 +1,15 @@
 # Loomal Python SDK
 
+> [!WARNING]
+> **`loomal-sdk` is deprecated.** Loomal is now **Mailgent**. Please migrate to
+> [**`mailgent-sdk`**](https://pypi.org/project/mailgent-sdk/) — see the
+> [migration guide](https://docs.mailgent.dev/migrate).
+>
+> This release is a **non-breaking compatibility shim**: your existing code keeps
+> working, but the SDK now defaults to `https://api.mailgent.dev` and accepts
+> `MAILGENT_API_KEY` (falling back to `LOOMAL_API_KEY`). It emits a one-time
+> `DeprecationWarning` on client init. No new features will be added here.
+
 The official Python SDK for the [Loomal API](https://loomal.ai) -- identity, mail, vault, calendar, and **Loomal Pay** for AI agents.
 
 [![PyPI version](https://img.shields.io/pypi/v/loomal-sdk.svg)](https://pypi.org/project/loomal-sdk/)

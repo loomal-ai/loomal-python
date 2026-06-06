@@ -6,7 +6,7 @@ import httpx
 
 from loomal._errors import LoomalError
 
-DEFAULT_BASE_URL = "https://api.loomal.ai"
+DEFAULT_BASE_URL = "https://api.mailgent.dev"
 DEFAULT_TIMEOUT = 30.0
 
 

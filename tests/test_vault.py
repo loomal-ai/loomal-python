@@ -27,7 +27,7 @@ def _body(route) -> dict:
 class TestVaultStoreHelpers:
     @respx.mock
     def test_store_api_key_string(self):
-        route = respx.put("https://api.loomal.ai/v0/vault/stripe").mock(
+        route = respx.put("https://api.mailgent.dev/v0/vault/stripe").mock(
             return_value=httpx.Response(200, json=_STORED)
         )
         client = Loomal(api_key="loid-test")
@@ -40,7 +40,7 @@ class TestVaultStoreHelpers:
 
     @respx.mock
     def test_store_api_key_client_pair(self):
-        route = respx.put("https://api.loomal.ai/v0/vault/twitter").mock(
+        route = respx.put("https://api.mailgent.dev/v0/vault/twitter").mock(
             return_value=httpx.Response(200, json=_STORED)
         )
         client = Loomal(api_key="loid-test")
@@ -53,7 +53,7 @@ class TestVaultStoreHelpers:
 
     @respx.mock
     def test_store_card(self):
-        route = respx.put("https://api.loomal.ai/v0/vault/personal-visa").mock(
+        route = respx.put("https://api.mailgent.dev/v0/vault/personal-visa").mock(
             return_value=httpx.Response(200, json={**_STORED, "type": "CARD"})
         )
         client = Loomal(api_key="loid-test")
@@ -75,7 +75,7 @@ class TestVaultStoreHelpers:
 
     @respx.mock
     def test_store_shipping_address(self):
-        route = respx.put("https://api.loomal.ai/v0/vault/home").mock(
+        route = respx.put("https://api.mailgent.dev/v0/vault/home").mock(
             return_value=httpx.Response(200, json={**_STORED, "type": "SHIPPING_ADDRESS"})
         )
         client = Loomal(api_key="loid-test")
@@ -97,7 +97,7 @@ class TestVaultStoreHelpers:
 
     @respx.mock
     def test_generic_store_still_works(self):
-        route = respx.put("https://api.loomal.ai/v0/vault/db").mock(
+        route = respx.put("https://api.mailgent.dev/v0/vault/db").mock(
             return_value=httpx.Response(200, json={**_STORED, "type": "DATABASE"})
         )
         client = Loomal(api_key="loid-test")
@@ -111,7 +111,7 @@ class TestVaultStoreHelpers:
 class TestVaultTotpSync:
     @respx.mock
     def test_totp_includes_backup_codes_remaining(self):
-        respx.get("https://api.loomal.ai/v0/vault/github-2fa/totp").mock(
+        respx.get("https://api.mailgent.dev/v0/vault/github-2fa/totp").mock(
             return_value=httpx.Response(200, json={"code": "123456", "remaining": 22, "backupCodesRemaining": 4}))
         client = Loomal(api_key="loid-test")
         res = client.vault.totp("github-2fa")
@@ -122,7 +122,7 @@ class TestVaultTotpSync:
 
     @respx.mock
     def test_totp_defaults_backup_codes_remaining_to_zero(self):
-        respx.get("https://api.loomal.ai/v0/vault/legacy/totp").mock(
+        respx.get("https://api.mailgent.dev/v0/vault/legacy/totp").mock(
             return_value=httpx.Response(200, json={"code": "654321", "remaining": 17}))
         client = Loomal(api_key="loid-test")
         res = client.vault.totp("legacy")
@@ -131,7 +131,7 @@ class TestVaultTotpSync:
 
     @respx.mock
     def test_totp_use_backup_posts_and_returns_parsed_response(self):
-        route = respx.post("https://api.loomal.ai/v0/vault/github-2fa/totp/backup").mock(
+        route = respx.post("https://api.mailgent.dev/v0/vault/github-2fa/totp/backup").mock(
             return_value=httpx.Response(200, json={"code": "bk-aaaa-1111", "remaining": 3}))
         client = Loomal(api_key="loid-test")
         res = client.vault.totp_use_backup("github-2fa")
@@ -142,7 +142,7 @@ class TestVaultTotpSync:
 
     @respx.mock
     def test_totp_use_backup_accepts_arbitrary_text_codes(self):
-        respx.post("https://api.loomal.ai/v0/vault/x/totp/backup").mock(
+        respx.post("https://api.mailgent.dev/v0/vault/x/totp/backup").mock(
             return_value=httpx.Response(200, json={"code": "letters-AND-123!", "remaining": 0}))
         client = Loomal(api_key="loid-test")
         res = client.vault.totp_use_backup("x")
@@ -152,7 +152,7 @@ class TestVaultTotpSync:
 
     @respx.mock
     def test_totp_use_backup_raises_on_400(self):
-        respx.post("https://api.loomal.ai/v0/vault/drained/totp/backup").mock(
+        respx.post("https://api.mailgent.dev/v0/vault/drained/totp/backup").mock(
             return_value=httpx.Response(400, json={"error": "bad_request", "message": "No unused backup codes remaining"}))
         client = Loomal(api_key="loid-test")
         with pytest.raises(LoomalError):
@@ -161,7 +161,7 @@ class TestVaultTotpSync:
 
     @respx.mock
     def test_totp_use_backup_raises_on_404(self):
-        respx.post("https://api.loomal.ai/v0/vault/missing/totp/backup").mock(
+        respx.post("https://api.mailgent.dev/v0/vault/missing/totp/backup").mock(
             return_value=httpx.Response(404, json={"error": "not_found", "message": "Credential not found"}))
         client = Loomal(api_key="loid-test")
         with pytest.raises(LoomalError):
@@ -173,7 +173,7 @@ class TestVaultTotpAsync:
     @respx.mock
     @pytest.mark.asyncio
     async def test_totp_includes_backup_codes_remaining(self):
-        respx.get("https://api.loomal.ai/v0/vault/github-2fa/totp").mock(
+        respx.get("https://api.mailgent.dev/v0/vault/github-2fa/totp").mock(
             return_value=httpx.Response(200, json={"code": "123456", "remaining": 22, "backupCodesRemaining": 4}))
         client = AsyncLoomal(api_key="loid-test")
         res = await client.vault.totp("github-2fa")
@@ -183,7 +183,7 @@ class TestVaultTotpAsync:
     @respx.mock
     @pytest.mark.asyncio
     async def test_totp_use_backup_posts(self):
-        respx.post("https://api.loomal.ai/v0/vault/github-2fa/totp/backup").mock(
+        respx.post("https://api.mailgent.dev/v0/vault/github-2fa/totp/backup").mock(
             return_value=httpx.Response(200, json={"code": "bk-cccc-3333", "remaining": 1}))
         client = AsyncLoomal(api_key="loid-test")
         res = await client.vault.totp_use_backup("github-2fa")
@@ -194,7 +194,7 @@ class TestVaultTotpAsync:
     @respx.mock
     @pytest.mark.asyncio
     async def test_totp_use_backup_raises_on_error(self):
-        respx.post("https://api.loomal.ai/v0/vault/drained/totp/backup").mock(
+        respx.post("https://api.mailgent.dev/v0/vault/drained/totp/backup").mock(
             return_value=httpx.Response(400, json={"error": "bad_request", "message": "No unused backup codes remaining"}))
         client = AsyncLoomal(api_key="loid-test")
         with pytest.raises(LoomalError):

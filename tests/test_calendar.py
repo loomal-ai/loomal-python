@@ -8,7 +8,7 @@ from loomal.types import CalendarEvent
 class TestCalendarResource:
     @respx.mock
     def test_create(self):
-        respx.post("https://api.loomal.ai/v0/calendar").mock(
+        respx.post("https://api.mailgent.dev/v0/calendar").mock(
             return_value=httpx.Response(201, json={
                 "eventId": "evt-1", "title": "Meeting", "description": None,
                 "startAt": "2026-04-10T10:00:00Z", "endAt": "2026-04-10T11:00:00Z",
@@ -25,7 +25,7 @@ class TestCalendarResource:
 
     @respx.mock
     def test_list(self):
-        respx.get("https://api.loomal.ai/v0/calendar").mock(
+        respx.get("https://api.mailgent.dev/v0/calendar").mock(
             return_value=httpx.Response(200, json={
                 "events": [{"eventId": "evt-1", "title": "Meeting", "description": None,
                             "startAt": "2026-04-10T10:00:00Z", "endAt": None,
@@ -41,7 +41,7 @@ class TestCalendarResource:
 
     @respx.mock
     def test_get(self):
-        respx.get("https://api.loomal.ai/v0/calendar/evt-1").mock(
+        respx.get("https://api.mailgent.dev/v0/calendar/evt-1").mock(
             return_value=httpx.Response(200, json={
                 "eventId": "evt-1", "title": "Meeting", "description": "Team sync",
                 "startAt": "2026-04-10T10:00:00Z", "endAt": None,
@@ -55,7 +55,7 @@ class TestCalendarResource:
 
     @respx.mock
     def test_update(self):
-        respx.patch("https://api.loomal.ai/v0/calendar/evt-1").mock(
+        respx.patch("https://api.mailgent.dev/v0/calendar/evt-1").mock(
             return_value=httpx.Response(200, json={
                 "eventId": "evt-1", "title": "Updated Meeting", "description": None,
                 "startAt": "2026-04-10T10:00:00Z", "endAt": None,
@@ -70,7 +70,7 @@ class TestCalendarResource:
 
     @respx.mock
     def test_delete(self):
-        respx.delete("https://api.loomal.ai/v0/calendar/evt-1").mock(
+        respx.delete("https://api.mailgent.dev/v0/calendar/evt-1").mock(
             return_value=httpx.Response(204))
         client = Loomal(api_key="loid-test")
         assert client.calendar.delete("evt-1") is None
@@ -78,7 +78,7 @@ class TestCalendarResource:
 
     @respx.mock
     def test_set_public(self):
-        respx.post("https://api.loomal.ai/v0/calendar/public").mock(
+        respx.post("https://api.mailgent.dev/v0/calendar/public").mock(
             return_value=httpx.Response(200, json={"calendarPublic": True}))
         client = Loomal(api_key="loid-test")
         result = client.calendar.set_public(True)

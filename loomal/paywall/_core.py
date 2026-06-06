@@ -22,7 +22,7 @@ from typing import Any, Optional
 
 import httpx
 
-DEFAULT_BASE_URL = "https://api.loomal.ai"
+DEFAULT_BASE_URL = "https://api.mailgent.dev"
 DEFAULT_NETWORK = "base"
 
 
@@ -68,14 +68,16 @@ class PaymentRequiredError(Exception):
 def _resolve_api_key(explicit: Optional[str]) -> str:
     key = (
         explicit
+        or os.environ.get("MAILGENT_API_KEY")
+        or os.environ.get("SELLER_MAILGENT_API_KEY")
         or os.environ.get("LOOMAL_API_KEY")
         or os.environ.get("SELLER_LOOMAL_API_KEY")
         or ""
     )
     if not key.startswith("loid-"):
         raise RuntimeError(
-            "Loomal paywall: missing API key. Pass api_key= or set "
-            "LOOMAL_API_KEY in your environment."
+            "loomal paywall: missing API key. Pass api_key= or set "
+            "MAILGENT_API_KEY (or LOOMAL_API_KEY) in your environment."
         )
     return key
 
@@ -83,6 +85,7 @@ def _resolve_api_key(explicit: Optional[str]) -> str:
 def _resolve_base_url(explicit: Optional[str]) -> str:
     return (
         explicit
+        or os.environ.get("MAILGENT_BASE_URL")
         or os.environ.get("LOOMAL_BASE_URL")
         or DEFAULT_BASE_URL
     ).rstrip("/")
