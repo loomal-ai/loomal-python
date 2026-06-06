@@ -133,7 +133,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_challenge(self):
-        route = respx.post("https://api.loomal.ai/v0/payments/challenge").mock(
+        route = respx.post("https://api.mailgent.dev/v0/payments/challenge").mock(
             return_value=httpx.Response(200, json=CHALLENGE_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -150,7 +150,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_redeem_success(self):
-        route = respx.post("https://api.loomal.ai/v0/payments/redeem").mock(
+        route = respx.post("https://api.mailgent.dev/v0/payments/redeem").mock(
             return_value=httpx.Response(200, json={
                 "ok": True,
                 "paymentResponse": "base64-response",
@@ -177,7 +177,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_redeem_rejection(self):
-        respx.post("https://api.loomal.ai/v0/payments/redeem").mock(
+        respx.post("https://api.mailgent.dev/v0/payments/redeem").mock(
             return_value=httpx.Response(200, json={
                 "ok": False, "stage": "verify", "reason": "invalid_signature",
             })
@@ -194,7 +194,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_list(self):
-        respx.get("https://api.loomal.ai/v0/payments").mock(
+        respx.get("https://api.mailgent.dev/v0/payments").mock(
             return_value=httpx.Response(200, json={"payments": [LIST_ROW], "count": 1})
         )
         client = Loomal(api_key="loid-test")
@@ -207,7 +207,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_list_with_limit(self):
-        route = respx.get("https://api.loomal.ai/v0/payments").mock(
+        route = respx.get("https://api.mailgent.dev/v0/payments").mock(
             return_value=httpx.Response(200, json={"payments": [], "count": 0})
         )
         client = Loomal(api_key="loid-test")
@@ -218,7 +218,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_pay_success(self):
-        route = respx.post("https://api.loomal.ai/v0/payments/pay").mock(
+        route = respx.post("https://api.mailgent.dev/v0/payments/pay").mock(
             return_value=httpx.Response(200, json=PAY_SUCCESS_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -236,7 +236,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_pay_failure_pass_through(self):
-        respx.post("https://api.loomal.ai/v0/payments/pay").mock(
+        respx.post("https://api.mailgent.dev/v0/payments/pay").mock(
             return_value=httpx.Response(402, json=PAY_FAILURE_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -249,7 +249,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_pay_forwards_dry_run(self):
-        route = respx.post("https://api.loomal.ai/v0/payments/pay").mock(
+        route = respx.post("https://api.mailgent.dev/v0/payments/pay").mock(
             return_value=httpx.Response(200, json=PAY_SUCCESS_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -261,7 +261,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_pay_raises_on_malformed_body(self):
-        respx.post("https://api.loomal.ai/v0/payments/pay").mock(
+        respx.post("https://api.mailgent.dev/v0/payments/pay").mock(
             return_value=httpx.Response(401, json={"error": "unauthorized", "message": "missing scope"})
         )
         client = Loomal(api_key="loid-test")
@@ -271,7 +271,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_activity(self):
-        route = respx.get("https://api.loomal.ai/v0/payments/activity").mock(
+        route = respx.get("https://api.mailgent.dev/v0/payments/activity").mock(
             return_value=httpx.Response(200, json=ACTIVITY_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -286,7 +286,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_activity_with_limit(self):
-        route = respx.get("https://api.loomal.ai/v0/payments/activity").mock(
+        route = respx.get("https://api.mailgent.dev/v0/payments/activity").mock(
             return_value=httpx.Response(200, json={"activity": [], "count": 0})
         )
         client = Loomal(api_key="loid-test")
@@ -315,7 +315,7 @@ class TestPaymentsResource:
             "revokedAt": None,
             "createdAt": "2026-05-12T10:00:00.000Z",
         }
-        route = respx.post("https://api.loomal.ai/v0/payments/mandates").mock(
+        route = respx.post("https://api.mailgent.dev/v0/payments/mandates").mock(
             return_value=httpx.Response(200, json=body)
         )
         client = Loomal(api_key="loid-test")
@@ -335,7 +335,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_mandates_list(self):
-        respx.get("https://api.loomal.ai/v0/payments/mandates").mock(
+        respx.get("https://api.mailgent.dev/v0/payments/mandates").mock(
             return_value=httpx.Response(200, json={"mandates": []})
         )
         client = Loomal(api_key="loid-test")
@@ -345,10 +345,10 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_mandates_get_and_revoke(self):
-        get_route = respx.get("https://api.loomal.ai/v0/payments/mandates/m_abc").mock(
+        get_route = respx.get("https://api.mailgent.dev/v0/payments/mandates/m_abc").mock(
             return_value=httpx.Response(200, json={"mandateId": "m_abc"})
         )
-        delete_route = respx.delete("https://api.loomal.ai/v0/payments/mandates/m_abc").mock(
+        delete_route = respx.delete("https://api.mailgent.dev/v0/payments/mandates/m_abc").mock(
             return_value=httpx.Response(204)
         )
         client = Loomal(api_key="loid-test")
@@ -362,7 +362,7 @@ class TestPaymentsResource:
 
     @respx.mock
     def test_get(self):
-        respx.get("https://api.loomal.ai/v0/payments/pay-1").mock(
+        respx.get("https://api.mailgent.dev/v0/payments/pay-1").mock(
             return_value=httpx.Response(200, json=DETAIL_BODY)
         )
         client = Loomal(api_key="loid-test")
@@ -384,7 +384,7 @@ class TestAsyncPaymentsResource:
     @respx.mock
     @pytest.mark.asyncio
     async def test_challenge_async(self):
-        respx.post("https://api.loomal.ai/v0/payments/challenge").mock(
+        respx.post("https://api.mailgent.dev/v0/payments/challenge").mock(
             return_value=httpx.Response(200, json=CHALLENGE_BODY)
         )
         client = AsyncLoomal(api_key="loid-test")
@@ -395,7 +395,7 @@ class TestAsyncPaymentsResource:
     @respx.mock
     @pytest.mark.asyncio
     async def test_pay_async(self):
-        respx.post("https://api.loomal.ai/v0/payments/pay").mock(
+        respx.post("https://api.mailgent.dev/v0/payments/pay").mock(
             return_value=httpx.Response(200, json=PAY_SUCCESS_BODY)
         )
         client = AsyncLoomal(api_key="loid-test")
@@ -407,7 +407,7 @@ class TestAsyncPaymentsResource:
     @respx.mock
     @pytest.mark.asyncio
     async def test_activity_async(self):
-        respx.get("https://api.loomal.ai/v0/payments/activity").mock(
+        respx.get("https://api.mailgent.dev/v0/payments/activity").mock(
             return_value=httpx.Response(200, json=ACTIVITY_BODY)
         )
         client = AsyncLoomal(api_key="loid-test")
@@ -418,7 +418,7 @@ class TestAsyncPaymentsResource:
     @respx.mock
     @pytest.mark.asyncio
     async def test_get_async(self):
-        respx.get("https://api.loomal.ai/v0/payments/pay-1").mock(
+        respx.get("https://api.mailgent.dev/v0/payments/pay-1").mock(
             return_value=httpx.Response(200, json=DETAIL_BODY)
         )
         client = AsyncLoomal(api_key="loid-test")

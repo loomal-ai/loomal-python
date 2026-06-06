@@ -41,7 +41,7 @@ class TestAsyncLoomalPlatformClient:
 class TestPlatformIdentitiesResource:
     @respx.mock
     def test_create(self):
-        respx.post("https://api.loomal.ai/v0/platform/identities").mock(
+        respx.post("https://api.mailgent.dev/v0/platform/identities").mock(
             return_value=httpx.Response(201, json={
                 "identityId": "id-123", "name": "Agent", "type": "INBOX", "purpose": "BUYER",
                 "emailAddress": "agent@mailgent.dev", "scopes": ["mail:read"],
@@ -57,7 +57,7 @@ class TestPlatformIdentitiesResource:
 
     @respx.mock
     def test_list(self):
-        respx.get("https://api.loomal.ai/v0/platform/identities").mock(
+        respx.get("https://api.mailgent.dev/v0/platform/identities").mock(
             return_value=httpx.Response(200, json={
                 "identities": [{"identityId": "id-1", "name": "Agent", "type": "INBOX", "purpose": "BUYER",
                                 "email": "a@b.dev", "scopes": ["mail:read"],
@@ -73,7 +73,7 @@ class TestPlatformIdentitiesResource:
 
     @respx.mock
     def test_get(self):
-        respx.get("https://api.loomal.ai/v0/platform/identities/id-123").mock(
+        respx.get("https://api.mailgent.dev/v0/platform/identities/id-123").mock(
             return_value=httpx.Response(200, json={
                 "identityId": "id-123", "name": "Agent", "type": "INBOX", "purpose": "BUYER",
                 "email": "a@b.dev", "scopes": ["mail:read"], "apiKeyPrefix": "loid-abc1",
@@ -87,7 +87,7 @@ class TestPlatformIdentitiesResource:
 
     @respx.mock
     def test_delete(self):
-        respx.delete("https://api.loomal.ai/v0/platform/identities/id-123").mock(
+        respx.delete("https://api.mailgent.dev/v0/platform/identities/id-123").mock(
             return_value=httpx.Response(204))
         client = LoomalPlatform(api_key="lopk-test")
         assert client.identities.delete("id-123") is None
@@ -95,7 +95,7 @@ class TestPlatformIdentitiesResource:
 
     @respx.mock
     def test_rotate_key(self):
-        respx.post("https://api.loomal.ai/v0/platform/identities/id-123/rotate-key").mock(
+        respx.post("https://api.mailgent.dev/v0/platform/identities/id-123/rotate-key").mock(
             return_value=httpx.Response(200, json={
                 "rawKey": "loid-newkey123", "apiKeyPrefix": "loid-newk",
             }))
@@ -107,7 +107,7 @@ class TestPlatformIdentitiesResource:
 
     @respx.mock
     def test_sends_platform_key_in_header(self):
-        route = respx.get("https://api.loomal.ai/v0/platform/identities").mock(
+        route = respx.get("https://api.mailgent.dev/v0/platform/identities").mock(
             return_value=httpx.Response(200, json={"identities": [], "count": 0}))
         client = LoomalPlatform(api_key="lopk-mysecret")
         client.identities.list()

@@ -15,8 +15,9 @@ Usage::
     def search():
         return {"results": [...]}
 
-The dependency reads the seller's Loomal API key from ``LOOMAL_API_KEY``
-or ``SELLER_LOOMAL_API_KEY`` by default. Pass ``api_key`` to override.
+The dependency reads the seller's API key from ``MAILGENT_API_KEY``
+(falling back to ``LOOMAL_API_KEY`` / ``SELLER_LOOMAL_API_KEY``) by default.
+Pass ``api_key`` to override.
 
 When no ``X-Payment`` header is present the dependency raises an
 ``HTTPException(402)`` with the challenge body. When a signed header
@@ -58,9 +59,9 @@ def require_payment(
     resource: str, optional
         Override the resource URL recorded in the receipt.
     api_key: str, optional
-        Loomal seller API key. Falls back to LOOMAL_API_KEY env var.
+        Seller API key. Falls back to MAILGENT_API_KEY (then LOOMAL_API_KEY).
     base_url: str, optional
-        Loomal API base URL. Defaults to https://api.loomal.ai.
+        API base URL. Defaults to https://api.mailgent.dev.
     network: str
         Settlement network. Currently only ``"base"`` is supported.
     """

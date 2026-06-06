@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "loomal-sdk"
-version = "0.6.2"
-description = "Official Python SDK for the Loomal API — identity, mail, vault, calendar, and Loomal Pay (x402 paywall) for AI agents"
+version = "0.7.0"
+description = "DEPRECATED compatibility shim — install mailgent-sdk instead. Re-exports the Loomal SDK (identity, mail, vault, calendar, x402 paywall) but now defaults to api.mailgent.dev."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

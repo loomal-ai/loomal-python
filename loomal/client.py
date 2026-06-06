@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import os
+import warnings
 from typing import Optional
 
-from loomal._http import SyncHttpClient, AsyncHttpClient, DEFAULT_BASE_URL
+from loomal._http import SyncHttpClient, AsyncHttpClient
+from loomal import _deprecation
+from loomal._deprecation import DEPRECATION_MESSAGE, resolve_base_url
 from loomal.resources.identity import IdentityResource, AsyncIdentityResource
 from loomal.resources.mail import MailResource, AsyncMailResource
 from loomal.resources.vault import VaultResource, AsyncVaultResource
@@ -18,12 +21,19 @@ class Loomal:
 
     def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None,
                  timeout: float = 30.0) -> None:
-        resolved_key = api_key or os.environ.get("LOOMAL_API_KEY")
+        if not _deprecation._warned:
+            _deprecation._warned = True
+            warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
+
+        resolved_key = (api_key or os.environ.get("MAILGENT_API_KEY")
+                        or os.environ.get("LOOMAL_API_KEY"))
         if not resolved_key:
-            raise ValueError("API key is required. Pass api_key= or set LOOMAL_API_KEY env var.")
+            raise ValueError(
+                "API key is required. Pass api_key= or set MAILGENT_API_KEY "
+                "(or LOOMAL_API_KEY) env var.")
 
         http = SyncHttpClient(
-            base_url=base_url or os.environ.get("LOOMAL_API_URL", DEFAULT_BASE_URL),
+            base_url=resolve_base_url(base_url),
             api_key=resolved_key, timeout=timeout,
         )
         self.identity = IdentityResource(http)
@@ -50,12 +60,19 @@ class AsyncLoomal:
 
     def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None,
                  timeout: float = 30.0) -> None:
-        resolved_key = api_key or os.environ.get("LOOMAL_API_KEY")
+        if not _deprecation._warned:
+            _deprecation._warned = True
+            warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
+
+        resolved_key = (api_key or os.environ.get("MAILGENT_API_KEY")
+                        or os.environ.get("LOOMAL_API_KEY"))
         if not resolved_key:
-            raise ValueError("API key is required. Pass api_key= or set LOOMAL_API_KEY env var.")
+            raise ValueError(
+                "API key is required. Pass api_key= or set MAILGENT_API_KEY "
+                "(or LOOMAL_API_KEY) env var.")
 
         http = AsyncHttpClient(
-            base_url=base_url or os.environ.get("LOOMAL_API_URL", DEFAULT_BASE_URL),
+            base_url=resolve_base_url(base_url),
             api_key=resolved_key, timeout=timeout,
         )
         self.identity = AsyncIdentityResource(http)
